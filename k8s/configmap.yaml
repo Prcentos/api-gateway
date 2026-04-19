@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+  namespace: gateway
+data:
+  gateway-config.yaml: |
+    server:
+      startPort: 3000
+      maxAttempts: 10
+      timeoutMs: 5000
+      host: "0.0.0.0"
+
+    jwt:
+      issuer: "gateway"
+      expiresIn: "24h"
+
+    cors:
+      origin: "*"
+      methods: ["GET", "POST", "PUT", "DELETE", "PATCH"]
+      headers: ["Content-Type", "Authorization"]
+      credentials: true
+
+    rateLimit:
+      global:
+        max: 100
+        window: "1m"
+      routes:
+        - path: "/api/user/login"
+          max: 5
+          window: "1m"
+        - path: "/api/user/register"
+          max: 3
+          window: "1m"
+
+    routes:
+      - path: "/api/user"
+        target: "http://user-service:8080"
+        auth: true
+        timeoutMs: 5000
+      - path: "/api/order"
+        target: "http://order-service:8080"
+        auth: true
+        timeoutMs: 5000
+      - path: "/api/payment"
+        target: "http://payment-service:8080"
+        auth: true
+        timeoutMs: 5000
+      - path: "/api/product"
+        target: "http://product-service:8080"
+        auth: false
+        timeoutMs: 5000
+      - path: "/api/admin"
+        target: "http://admin-service:8080"
+        auth: true
+        timeoutMs: 5000
+
+    logger:
+      splitByDay: true
+      logDir: "/app/logs"
+      level: "info"
+      maxFiles: 30
+
+    monitor:
+      enabled: true
+      metricsPath: "/gateway/metrics"

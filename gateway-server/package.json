@@ -1,0 +1,17 @@
+{
+  "name": "gateway-server",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run gateway.ts",
+    "start": "bun run gateway.ts",
+    "build": "bun build gateway.ts --target=bun --outfile=gateway-bin"
+  },
+  "dependencies": {
+    "elysia": "1.0.0",
+    "@elysiajs/cors": "1.0.0",
+    "@elysiajs/jwt": "1.0.0",
+    "yaml": "^2.6.0",
+    "chokidar": "^3.6.0"
+  }
+}
